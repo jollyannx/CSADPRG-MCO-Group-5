@@ -1,5 +1,5 @@
 # ********************
-# Last names: Tan
+# Last names: Cayanan, Del Carmen, Montano, Tan
 # Language: R
 # Paradigm(s): Procedural & Functional Programming
 # ********************
