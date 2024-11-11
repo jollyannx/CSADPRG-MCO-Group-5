@@ -28,9 +28,6 @@ fun computeMonthlyRepayment(loanAmount: Double, totalInterest: Double, loanTermI
 }
 
 fun main() {
-
-    println("\nWelcome to the Simple Loan Calculator!")
-
     // Get user inputs; default to zero if input is invalid
     print("Enter Loan Amount (in PHP, without commas or spaces): ")
     val loanAmount = readlnOrNull()?.toDoubleOrNull()?: 0.0
