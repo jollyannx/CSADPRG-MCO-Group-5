@@ -1,3 +1,9 @@
+/********************
+Last names: Cayanan, Del Carmen, Montano, Tan
+Language: Go
+Paradigm(s): Procedural
+********************/
+
 package main
 
 import (
