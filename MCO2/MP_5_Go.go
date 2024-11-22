@@ -93,27 +93,75 @@ func (ta *TextAnalyzer) WordCount() int {
 func (ta *TextAnalyzer) VocabularySize() int {
 	uniqueWords := make(map[string]bool)
 	for _, tweet := range ta.Tweets {
-		metadata := fmt.Sprintf("%s %s %s %s", tweet.TweetID, tweet.UserID, tweet.DateCreated, tweet.Language)
-		words := ta.tokenize(tweet.Text + " " + metadata)
-		for _, word := range words {
-			uniqueWords[word] = true
+		tweetid_words := ta.tokenize(tweet.TweetID + " ")
+		userid_words := ta.tokenize(tweet.UserID + " ")
+		datecreated_words := ta.tokenize(tweet.DateCreated + " ")
+		text_words := ta.tokenize(tweet.Text + " ")
+		language_words := ta.tokenize(tweet.Language + " ")
+
+		for _, tweetid_word := range tweetid_words {
+			uniqueWords[tweetid_word] = true
+		}
+		for _, userid_word := range userid_words {
+			uniqueWords[userid_word] = true
+		}
+		for _, datecreated_word := range datecreated_words {
+			uniqueWords[datecreated_word] = true
+		}
+		for _, text_word := range text_words {
+			uniqueWords[text_word] = true
+		}
+		for _, language_word := range language_words {
+			uniqueWords[language_word] = true
 		}
 	}
 	return len(uniqueWords)
 }
 
+type WordCount struct {
+	Word  string
+	Count int
+}
+
 // WordFrequency calculates the frequency of each word across all tweets
-func (ta *TextAnalyzer) WordFrequency() map[string]int {
+func (ta *TextAnalyzer) WordFrequency() []WordCount {
 	wordFreq := make(map[string]int)
+
 	for _, tweet := range ta.Tweets {
-		// Include TweetID, UserID, DateCreated, and Language as words
-		metadata := fmt.Sprintf("%s %s %s %s", tweet.TweetID, tweet.UserID, tweet.DateCreated, tweet.Language)
-		words := ta.tokenize(tweet.Text + " " + metadata)
-		for _, word := range words {
-			wordFreq[word]++
+		tweetid_words := ta.tokenize(tweet.TweetID + " ")
+		userid_words := ta.tokenize(tweet.UserID + " ")
+		datecreated_words := ta.tokenize(tweet.DateCreated + " ")
+		text_words := ta.tokenize(tweet.Text + " ")
+		language_words := ta.tokenize(tweet.Language + " ")
+
+		for _, tweetid_word := range tweetid_words {
+			wordFreq[tweetid_word]++
+			for _, userid_word := range userid_words {
+				wordFreq[userid_word]++
+			}
+			for _, datecreated_word := range datecreated_words {
+				wordFreq[datecreated_word]++
+			}
+			for _, text_word := range text_words {
+				wordFreq[text_word]++
+			}
+			for _, language_word := range language_words {
+				wordFreq[language_word]++
+			}
 		}
+
 	}
-	return wordFreq
+	wordCounts := make([]WordCount, 0, len(wordFreq))
+	for word, count := range wordFreq {
+		wordCounts = append(wordCounts, WordCount{Word: word, Count: count})
+	}
+
+	sort.Slice(wordCounts, func(i, j int) bool {
+		return wordCounts[i].Count > wordCounts[j].Count
+	})
+
+	return wordCounts
+
 }
 
 // CharacterFrequency calculates the frequency of each character across all tweets
@@ -125,9 +173,35 @@ func (ta *TextAnalyzer) CharacterFrequency() []struct {
 
 	// Count each character across all tweets
 	for _, tweet := range ta.Tweets {
+		for _, char := range tweet.TweetID {
+			// Count all characters, including emojis (excluding spaces)
+			if char != ' ' {
+				charFreq[char]++
+			}
+		}
+		for _, char := range tweet.UserID {
+			// Count all characters, including emojis (excluding spaces)
+			if char != ' ' {
+				charFreq[char]++
+			}
+		}
+		for _, char := range tweet.DateCreated {
+			// Count all characters, including emojis (excluding spaces)
+			if char != ' ' {
+				charFreq[char]++
+			}
+		}
 		for _, char := range tweet.Text {
-			// Count all characters, including emojis
-			charFreq[char]++
+			// Count all characters, including emojis (excluding spaces)
+			if char != ' ' {
+				charFreq[char]++
+			}
+		}
+		for _, char := range tweet.Language {
+			// Count all characters, including emojis (excluding spaces)
+			if char != ' ' {
+				charFreq[char]++
+			}
 		}
 	}
 
@@ -162,8 +236,13 @@ func isSpace(char rune) bool {
 	return char == ' '
 }
 
+type SymbolCount struct {
+	Symbol rune
+	Count  int
+}
+
 // SymbolFrequency calculates the frequency of symbols (non-alphanumeric characters)
-func (ta *TextAnalyzer) SymbolFrequency() map[rune]int {
+func (ta *TextAnalyzer) SymbolFrequency() []SymbolCount {
 	symbolFreq := make(map[rune]int)
 	for _, tweet := range ta.Tweets {
 		for _, char := range tweet.Text {
@@ -172,7 +251,17 @@ func (ta *TextAnalyzer) SymbolFrequency() map[rune]int {
 			}
 		}
 	}
-	return symbolFreq
+
+	symbolCounts := make([]SymbolCount, 0, len(symbolFreq))
+	for symbol, count := range symbolFreq {
+		symbolCounts = append(symbolCounts, SymbolCount{Symbol: symbol, Count: count})
+	}
+
+	sort.Slice(symbolCounts, func(i, j int) bool {
+		return symbolCounts[i].Count > symbolCounts[j].Count
+	})
+
+	return symbolCounts
 }
 
 // StopWordIdentification identifies the most common stop words from all tweets
@@ -215,82 +304,61 @@ type wordPair struct {
 	freq int
 }
 
-// getTopNWords returns the top N most frequent words from the word frequency map
-func getTopNWords(wordFreq map[string]int, n int) []wordPair {
-	// Convert map to slice of wordPair
-	wordPairs := make([]wordPair, 0, len(wordFreq))
-	for word, freq := range wordFreq {
-		wordPairs = append(wordPairs, wordPair{word: word, freq: freq})
-	}
+// getTopNWords returns the top N most frequent words from the word frequency result
+func (ta *TextAnalyzer) getTopNWords(n int) []WordCount {
+	// Get the sorted word frequencies from WordFrequency
+	wordCounts := ta.WordFrequency()
 
-	// Sort by frequency in descending order
-	sort.Slice(wordPairs, func(i, j int) bool {
-		return wordPairs[i].freq > wordPairs[j].freq
-	})
-
-	// Return top N words
-	if len(wordPairs) > n {
-		return wordPairs[:n]
+	// Return the top N words
+	if len(wordCounts) > n {
+		return wordCounts[:n]
 	}
-	return wordPairs
+	return wordCounts
 }
 
 func (ta *TextAnalyzer) tokenize(text string) []string {
-	/* Regular expression to match date (yyyy-mm-dd),time (00:00:00),
-	 							   	sequences of digits connected by a hyphen (-) or colon (:), emojis,
-									and alphanumeric words */
-	re := regexp.MustCompile(`\d{4}-\d{2}-\d{2}|\d{2}:\d{2}:\d{2}|\d+[-:]\d+|[\x{1F300}-\x{1F6FF}\x{1F900}-\x{1FAFF}\x{2600}-\x{27BF}]|\w+`)
+	// Regular expression to match:
+	// - Date (yyyy-mm-dd), time (00:00:00), sequences of digits connected by a hyphen (-) or colon (:)
+	// - Emojis
+	// - Alphanumeric words
+	// - Words that start with `#` (hashtags) and `@` (mentions)
+	re := regexp.MustCompile(`\d{4}-\d{2}-\d{2}|\d{2}:\d{2}:\d{2}|\d+[-:]\d+|[\x{1F300}-\x{1F6FF}\x{1F900}-\x{1FAFF}\x{2600}-\x{27BF}]|\w+|[#@]\w+`)
 	return re.FindAllString(strings.ToLower(text), -1)
 }
 
 /* Visualizations */
 
 // generateWordCloud creates a word cloud of the top N words
-func generateWordCloud(wordFreq map[string]int, fileName string) {
-	// Create a slice to hold words and their frequencies for sorting
-	var wordList []struct {
-		word string
-		freq int
-	}
+func (ta *TextAnalyzer) generateWordCloud(n int, fileName string) {
+	// Get the sorted word frequencies
+	wordCounts := ta.WordFrequency()
 
-	// Populate the slice from the map
-	for word, freq := range wordFreq {
-		wordList = append(wordList, struct {
-			word string
-			freq int
-		}{word, freq})
-	}
-
-	// Sort the slice by frequency in descending order
-	sort.Slice(wordList, func(i, j int) bool {
-		return wordList[i].freq > wordList[j].freq
-	})
-
-	// Take the top 20 words (or fewer if there are less than 20)
-	topWords := wordList
-	if len(wordList) > 20 {
-		topWords = wordList[:20]
+	// Take the top N words (or fewer if there are less than N)
+	if len(wordCounts) > n {
+		wordCounts = wordCounts[:n]
 	}
 
 	// Create a new word cloud chart
 	wc := charts.NewWordCloud()
 	items := make([]opts.WordCloudData, 0)
 
-	// Add the top 20 words to the word cloud
-	for _, wordData := range topWords {
-		items = append(items, opts.WordCloudData{Name: wordData.word, Value: wordData.freq})
+	// Add the top N words to the word cloud
+	for _, wordData := range wordCounts {
+		items = append(items, opts.WordCloudData{Name: wordData.Word, Value: wordData.Count})
 	}
 
 	// Add the series to the word cloud chart and set options
 	wc.AddSeries("Word Cloud", items).
-		SetGlobalOptions(charts.WithTitleOpts(opts.Title{Title: "Top 20 Words"}))
+		SetGlobalOptions(charts.WithTitleOpts(opts.Title{Title: "Top Words"}))
 
 	// Create and save the file
-	file, _ := os.Create(fileName)
+	file, err := os.Create(fileName)
+	if err != nil {
+		panic(err)
+	}
 	defer file.Close()
 	wc.Render(file)
 
-	// Open the file after rendering
 	openFile(fileName)
 }
 
@@ -340,18 +408,28 @@ func (ta *TextAnalyzer) generateBarChart(fileName string) {
 }
 
 // generatePieChart creates a pie chart for symbol distribution
-func generatePieChart(symbolFreq map[rune]int, fileName string) {
+func (ta *TextAnalyzer) generatePieChart(fileName string) {
+	// Get all symbol frequencies
+	symbolCounts := ta.SymbolFrequency() // Sorted list of SymbolCount
+
+	// Create a new pie chart
 	pie := charts.NewPie()
 	items := make([]opts.PieData, 0)
 
-	for symbol, freq := range symbolFreq {
-		items = append(items, opts.PieData{Name: string(symbol), Value: freq})
+	// Add all symbols to the pie chart
+	for _, symbolData := range symbolCounts {
+		items = append(items, opts.PieData{Name: string(symbolData.Symbol), Value: symbolData.Count})
 	}
 
+	// Add the series to the pie chart and set options
 	pie.AddSeries("Symbol Distribution", items).
 		SetGlobalOptions(charts.WithTitleOpts(opts.Title{Title: "Symbol Distribution"}))
 
-	file, _ := os.Create(fileName)
+	// Create and save the file
+	file, err := os.Create(fileName)
+	if err != nil {
+		panic(err)
+	}
 	defer file.Close()
 	pie.Render(file)
 
@@ -374,7 +452,9 @@ func openFile(fileName string) {
 	if err := cmd.Start(); err != nil {
 		log.Fatalf("Failed to open file '%s': %v", fileName, err)
 	}
+
 }
+
 func main() {
 	var filename string
 	fmt.Print("Enter CSV filename: ")
@@ -401,8 +481,8 @@ func main() {
 	// 3. Word frequency
 	wordFreq := ta.WordFrequency()
 	fmt.Println("\nWord Frequency:")
-	for word, freq := range wordFreq {
-		fmt.Printf("%s: %d\n", word, freq)
+	for _, wc := range wordFreq {
+		fmt.Printf("%s: %d\n", wc.Word, wc.Count)
 	}
 
 	// 4. Character frequency (includes letters, digits, and symbols)
@@ -412,14 +492,14 @@ func main() {
 		fmt.Printf("%c: %d\n", freq.char, freq.count)
 	}
 
-	// 5. Frequency analysis (top 20 most frequent words)
+	// 6. Frequency analysis (top 20 most frequent words)
 	fmt.Println("\nTop 20 Most Frequent Words:")
-	top20Words := getTopNWords(wordFreq, 20)
-	for _, pair := range top20Words {
-		fmt.Printf("%s: %d\n", pair.word, pair.freq)
+	top20Words := ta.getTopNWords(20)
+	for _, wc := range top20Words {
+		fmt.Printf("%s: %d\n", wc.Word, wc.Count)
 	}
 
-	// 6. Stop word identification (top 10 used stop words)
+	// 7. Stop word identification (top 10 used stop words)
 	stopWords := getStopWords()
 	commonStopWords := ta.StopWordIdentification(stopWords)
 	fmt.Println("\nTop 10 Stop Words:")
@@ -427,14 +507,11 @@ func main() {
 		fmt.Println(word)
 	}
 
-	// 7. Symbol frequency (non-alphanumeric characters)
-	symbolFreq := ta.SymbolFrequency()
-
 	// Generate visualizations
 	fmt.Println("\nGenerating visualizations...")
-	generateWordCloud(wordFreq, "wordcloud.html")
+	ta.generateWordCloud(20, "wordcloud.html")
 	ta.generateBarChart("barchart.html")
-	generatePieChart(symbolFreq, "piechart.html")
+	ta.generatePieChart("piechart.html")
 	fmt.Println("Visualizations generated: wordcloud.html, barchart.html, piechart.html")
 }
 
