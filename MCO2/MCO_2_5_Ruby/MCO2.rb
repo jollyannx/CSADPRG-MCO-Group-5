@@ -40,7 +40,7 @@ def analyze_corpus(data)
   top_20_words = word_frequency.first(20).to_h
 
   # Stop Words (example set)
-  stop_words = %w[a about above after again against all am an and any are aren’t as at be because been before being below between both but by can cannot could could’ve couldn’t did did’ve didn’t do does doesn’t doing don’t down during each few for from further had had’ve hadn’t has hasn’t have have’ve haven’t having he he’d he’ll he’s her here here’s hereafter hereby herein hereof hereon how how’s howsoever I I’d I’ll I’m I’ve if if’s in inasmuch into is isn’t it it’d it’ll it’s it’s its it’s let let’s me more most must my myself my’s needn’t neither no nor not of off on once only onto or other ought our ours ourselves out over own same shall shan’t she she’d she’ll she’s should]
+  stop_words = %w[a itself us mine you me about above after again against all am an and any are aren’t as at be because been before being below between both but by can cannot could could’ve couldn’t did did’ve didn’t do does doesn’t doing don’t down during each few for from further had had’ve hadn’t has hasn’t have have’ve haven’t having he he’d he’ll he’s her here here’s hereafter hereby herein hereof hereon how how’s howsoever I I’d I’ll I’m I’ve if if’s in inasmuch into is isn’t it it’d it’ll it’s it’s its it’s let let’s me more most must my myself my’s needn’t neither no nor not of off on once only onto or other ought our ours ourselves out over own same shall shan’t she she’d she’ll she’s should]
   stop_word_counts = stop_words.map { |sw| [sw, word_frequency.assoc(sw)&.last || 0] }.to_h
 
   {
@@ -142,7 +142,7 @@ end
 
 
 # Main Execution
-file_path = 'fake_tweets.csv'  # Adjust with your file path
+file_path = 'MCO2/MCO2_5_Kotlin/fake_tweets.csv'  # Adjust with your file path
 data = load_data(file_path)
 corpus_stats = analyze_corpus(data)
 
