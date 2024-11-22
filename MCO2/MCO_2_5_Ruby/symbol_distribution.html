@@ -1,0 +1,23 @@
+  <html>
+    <head>
+      <title>Symbol and Emoji Distribution</title>
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    </head>
+    <body>
+      <h1>Symbol and Emoji Distribution</h1>
+      <canvas id="pie-chart" width="400" height="400"></canvas>
+      <script>
+        var ctx = document.getElementById('pie-chart').getContext('2d');
+        var pieChart = new Chart(ctx, {
+          type: 'pie',
+          data: {
+            labels: ["-",":",".","#","@","😱","😭","🤯","👍","😍","❤","️","🔥","😂"],
+            datasets: [{
+              data: [29.28,29.28,14.64,12.88,10.4,1.02,0.44,0.44,0.29,0.29,0.29,0.29,0.29,0.15],
+              backgroundColor: ['#FF9999', '#66B3FF', '#99FF99', '#FFCC99', '#FFD700', '#FF6347', '#D2691E', '#D3D3D3', '#808080', '#C71585'],
+            }]
+          }
+        });
+      </script>
+    </body>
+  </html>

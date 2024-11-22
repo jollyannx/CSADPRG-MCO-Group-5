@@ -1,9 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
   <component name="ChangeListManager">
-    <list default="true" id="ad4a2f52-5e41-4125-bc23-b15ebdd4d7c9" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/MCO_Group5.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/MCO_Group5.iml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/MCO2/MCO2.rb" beforeDir="false" afterPath="$PROJECT_DIR$/MCO2/MCO2.rb" afterDir="false" />
+    <list default="true" id="ad4a2f52-5e41-4125-bc23-b15ebdd4d7c9" name="Changes" comment="Added some stop words.">
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/MCO2/MCO_2_5_Ruby/MCO2.rb" beforeDir="false" afterPath="$PROJECT_DIR$/MCO2/MCO_2_5_Ruby/MCO2.rb" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -13,37 +16,46 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "rovmont"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;rovmont&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/jollyannx/CSADPRG-MCO-Group-5.git",
-    "accountId": "7946920a-0572-4afd-8b18-3790448a2547"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/jollyannx/CSADPRG-MCO-Group-5.git&quot;,
+    &quot;accountId&quot;: &quot;7946920a-0572-4afd-8b18-3790448a2547&quot;
   }
-}]]></component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 4
-}]]></component>
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 4
+}</component>
   <component name="ProjectId" id="2pBqdW31qKEEmMN9Ckrw53qmL73" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Ruby.MCO2.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "git-widget-placeholder": "main",
-    "nodejs_package_manager_path": "npm",
-    "ruby.structure.view.model.defaults.configured": "true",
-    "settings.editor.selected.configurable": "org.jetbrains.plugins.ruby.settings.RubyActiveModuleSdkConfigurable",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Ruby.MCO2.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;ruby.structure.view.model.defaults.configured&quot;: &quot;true&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;org.jetbrains.plugins.ruby.settings.RubyActiveModuleSdkConfigurable&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
+  <component name="RecentsManager">
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="$PROJECT_DIR$/MCO2/MCO_2_5_Ruby" />
+    </key>
+  </component>
   <component name="RunManager">
     <configuration name="MCO2" type="RubyRunConfigurationType" factoryName="Ruby">
       <module name="MCO_Group5" />
@@ -55,7 +67,7 @@
       <EXTENSION ID="BundlerRunConfigurationExtension" BUNDLE_MODE="AUTO" bundleExecEnabled="true" />
       <EXTENSION ID="RubyCoverageRunConfigurationExtension" runner="rcov" />
       <EXTENSION ID="org.jetbrains.plugins.ruby.rails.run.RailsRunConfigurationExtension" SCRATCH_USE_RAILS_RUNNER="false" />
-      <RUBY_RUN_CONFIG NAME="SCRIPT_PATH" VALUE="$MODULE_DIR$/MCO2/MCO2.rb" />
+      <RUBY_RUN_CONFIG NAME="SCRIPT_PATH" VALUE="$MODULE_DIR$/MCO2/MCO_2_5_Ruby/MCO2.rb" />
       <RUBY_RUN_CONFIG NAME="SCRIPT_ARGS" VALUE="" />
       <method v="2" />
     </configuration>
@@ -76,14 +88,42 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1732249903644</updated>
-      <workItem from="1732249904681" duration="190000" />
+      <workItem from="1732249904681" duration="323000" />
+      <workItem from="1732250264483" duration="94000" />
+      <workItem from="1732284727889" duration="405000" />
+      <workItem from="1732285135484" duration="170000" />
+      <workItem from="1732285328080" duration="411000" />
+      <workItem from="1732285935681" duration="38000" />
+      <workItem from="1732286457090" duration="523000" />
+      <workItem from="1732287724621" duration="2000" />
     </task>
+    <task id="LOCAL-00001" summary="Added some stop words.">
+      <option name="closed" value="true" />
+      <created>1732250204123</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1732250204123</updated>
+    </task>
+    <task id="LOCAL-00002" summary="Added some stop words.">
+      <option name="closed" value="true" />
+      <created>1732250215795</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1732250215795</updated>
+    </task>
+    <option name="localTasksCounter" value="3" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="VcsManagerConfiguration">
+    <MESSAGE value="Added some stop words." />
+    <option name="LAST_COMMIT_MESSAGE" value="Added some stop words." />
+  </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/CSADPRG_MCO_Group_5@MCO2.rcov" NAME="MCO2 Coverage Results" MODIFIED="1732250094770" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="rcov" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" MODULE_NAME="MCO_Group5" />
+    <SUITE FILE_PATH="coverage/CSADPRG_MCO_Group_5@MCO2.rcov" NAME="MCO2 Coverage Results" MODIFIED="1732286968520" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="rcov" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" MODULE_NAME="MCO_Group5" />
   </component>
 </project>
