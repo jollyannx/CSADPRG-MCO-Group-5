@@ -1,3 +1,11 @@
+# ********************
+# Last names: CAYANAN, DEL CARMEN, MONTANO, TAN
+# Language: Ruby
+# Paradigm(s): Object-oriented programming, functional programming
+# ********************
+
+
+
 require 'csv'
 require 'set'
 require 'json'
